@@ -78,39 +78,31 @@ BFS uses a **queue (FIFO)** to explore nodes level by level. It guarantees the *
 ### 📌 Template
 
 ```python
-from collections import deque
+class Solution:
+    def bfs(self, adj):
+        # code here
+        n=len(adj)
+        visited=[0 for i in range(n)]
+        queue=deque()
+        queue.append(0)
+        visited[0]=1
+        ans=[]
+        while(queue):
+            ele=queue.popleft()
+            ans.append(ele)
+            for neigh in adj[ele]:
+                if(visited[neigh]==0):
+                    queue.append(neigh)
+                    visited[neigh]=1
+        return ans
 
-def bfs(graph: dict, start: int) -> list:
-    visited = set([start])
-    queue   = deque([start])
-    order   = []
 
-    while queue:
-        node = queue.popleft()
-        order.append(node)
-
-        for neighbor in graph[node]:
-            if neighbor not in visited:
-                visited.add(neighbor)
-                queue.append(neighbor)
-
-    return order
-
-# ── Build graph ──────────────────────────────
-graph = {
-    0: [1, 2],
-    1: [0, 3],
-    2: [0, 4],
-    3: [1],
-    4: [2],
-}
-print(bfs(graph, 0))   # [0, 1, 2, 3, 4]
 ```
 
 ### 🔑 Key Tricks
-- `visited.add(node)` **before** pushing to queue (not after popping) — avoids duplicates
-- For **shortest path**, store `(node, distance)` or a parent map in the queue
-- For **grid problems**, treat each cell as a node with up to 4 neighbors
+-push in the queue and mark the node as visited 
+
+-check for neighbors as well
 
 ---
 
