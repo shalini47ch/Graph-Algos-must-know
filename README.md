@@ -148,21 +148,27 @@ DFS uses a **stack** (or recursion) to go as deep as possible before backtrackin
 - **Maze / path existence** problems
 - Generating all paths
 
-### 📌 Template — Recursive
+### 📌 Template -Recursive
 
 ```python
-def dfs(graph: dict, node: int, visited: set) -> None:
-    visited.add(node)
-    print(node)
-
-    for neighbor in graph[node]:
-        if neighbor not in visited:
-            dfs(graph, neighbor, visited)
-
-# ── Usage ─────────────────────────────────────
-graph = {0: [1, 2], 1: [0, 3], 2: [0], 3: [1]}
-visited = set()
-dfs(graph, 0, visited)
+class Solution:
+    
+    #Function to return a list containing the DFS traversal of the graph.
+    def dfsOfGraph(self, V, adj):
+        ans=[]
+        #create a visited node
+        visited=[0 for i in range(V)]
+        return self.dfs(0,adj,visited,ans)
+        
+        
+    def dfs(self,node,adj,visited,ans):
+        visited[node]=1
+        ans.append(node)
+        for neigh in adj[node]:
+            if(visited[neigh]==0):
+                self.dfs(neigh,adj,visited,ans)
+        return ans
+        
 ```
 
 ### 📌 Template — Iterative
